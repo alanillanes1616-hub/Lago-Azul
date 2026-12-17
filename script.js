@@ -1,9 +1,25 @@
 /* ══════════════════════════════════════════════════════════════
-   LAGO AZUL LEGAL — INTERACTIVIDAD EDITORIAL
+   LAGO AZUL LEGAL — INTERACTIVIDAD Y ENLACES CENTRALIZADOS
    ══════════════════════════════════════════════════════════════ */
 
 (function () {
   'use strict';
+
+  const DEFAULT_WA_PHONE = '59171571550';
+
+  function buildWhatsAppUrl(phone, text) {
+    const cleanPhone = String(phone || DEFAULT_WA_PHONE).replace(/\D+/g, '');
+    const message = String(text || 'Hola, quisiera una consulta gratuita con Lago Azul en La Paz.').trim();
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+  }
+
+  document.querySelectorAll('[data-wa-text]').forEach((el) => {
+    const phone = el.getAttribute('data-wa-phone') || DEFAULT_WA_PHONE;
+    const text = el.getAttribute('data-wa-text');
+    el.setAttribute('href', buildWhatsAppUrl(phone, text));
+    el.setAttribute('target', '_blank');
+    el.setAttribute('rel', 'noopener noreferrer');
+  });
 
   const navbar = document.getElementById('navbar');
   const hamburger = document.getElementById('hamburger');
@@ -105,14 +121,13 @@
   if (sections.length && navLinkEls.length) {
     const sectionObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute('id');
-          navLinkEls.forEach((link) => {
-            link.classList.toggle('active-section', link.getAttribute('href') === '#' + id);
-          });
-        }
+        if (!entry.isIntersecting) return;
+        const id = entry.target.getAttribute('id');
+        navLinkEls.forEach((link) => {
+          link.classList.toggle('active-section', link.getAttribute('href') === '#' + id);
+        });
       });
-    }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
 
     sections.forEach((sec) => sectionObserver.observe(sec));
   }
@@ -124,7 +139,7 @@
       const target = document.querySelector(href);
       if (!target) return;
       e.preventDefault();
-      const offset = 76;
+      const offset = 82;
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: 'smooth' });
     });
