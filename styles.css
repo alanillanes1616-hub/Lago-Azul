@@ -353,7 +353,6 @@ button {
   letter-spacing: 0.03em;
 }
 
-/* Ficha lateral del hero */
 .hero-folio {
   background: var(--paper);
   border: 1px solid var(--hairline-strong);

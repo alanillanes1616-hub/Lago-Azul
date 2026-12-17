@@ -9,7 +9,7 @@
 
   function buildWhatsAppUrl(phone, text) {
     const cleanPhone = String(phone || DEFAULT_WA_PHONE).replace(/\D+/g, '');
-    const message = String(text || 'Hola, quisiera una consulta gratuita con Lago Azul en La Paz.').trim();
+    const message = String(text || 'Hola, quisiera una consulta gratuita con Lago Azul en Achachicala, La Paz.').trim();
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
   }
 
